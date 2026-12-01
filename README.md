@@ -1,8 +1,9 @@
-# GP45S — Trabalho Final (GDP)
+# Cristal Plains (GP45S — Trabalho Final)
 
-Trabalho final da disciplina de Gestão de Projetos de Software (GP45S).
+Trabalho final da disciplina **Gestão de Projetos de Software (GP45S)**.
 
-Protótipo web de jogo narrativo com escolhas morais.  
+Protótipo web de jogo narrativo ambientado em um reino medieval. Escolhas, criação de personagem e atributos mudam diálogos, rotas e mini-jogos.
+
 Stack: **HTML + CSS + JavaScript + JSON** (sem Unity).
 
 ## Como rodar
@@ -23,55 +24,61 @@ cd web
 python -m http.server 5173
 ```
 
+## O que o protótipo faz
+
+- Menu principal com Novo jogo, Continuar, Opções e Créditos
+- Criação de personagem (nome, gênero, origem, posição social)
+- Atributos distribuíveis: Inteligência, Carisma e Aparência
+- Narrativa em 3 capítulos com rotas e finais distintos
+- Flags de história: o que você faz no cap. 1 altera o cap. 2 e o 3
+- Mini-jogo de timing (trilha) e puzzle de memória (selos aleatórios)
+- Inteligência altera o tempo para decorar o puzzle
+- Carisma e Aparência liberam opções extras de diálogo
+- Aviso de início de capítulo, HUD, save automático e modal interno (sem `alert` do navegador)
+
 ## Estrutura
 
 ```
 web/
 ├── index.html
+├── assets/                 # fundos (menu, estrada, floresta, guarda, interrogatório)
 ├── css/interface.css
 ├── js/
-│   ├── motorInterface.js      # GDP-8 — Motor de interface
-│   ├── navegadorSimples.js    # GDP-13 + capítulos + mini-jogos
-│   ├── carregadorCapitulos.js # GDP-17 — índice + um capítulo por vez
-│   ├── minijogoTiming.js      # GDP-19/20 — mini-jogo de timing
-│   └── main.js
-├── data/
-│   ├── cenas-teste.json       # legado (Sprint 1)
-│   └── capitulos/             # GDP-17 / GDP-32
-│       ├── indice.json
-│       ├── capitulo_1.json
-│       └── capitulo_2.json
-├── GDP-8-MOTOR-INTERFACE.md
-└── GDP-17-CAPITULOS.md
+│   ├── main.js
+│   ├── menuPrincipal.js    # menu + criação de personagem
+│   ├── personagem.js       # atributos, flags e condições
+│   ├── modal.js            # avisos/confirmações in-game
+│   ├── opcoes.js
+│   ├── motorInterface.js
+│   ├── navegadorSimples.js
+│   ├── carregadorCapitulos.js
+│   ├── gravadorArquivos.js
+│   ├── minijogoTiming.js
+│   └── minijogoPuzzle.js
+└── data/capitulos/
+    ├── indice.json
+    ├── capitulo_1.json     # A estrada
+    ├── capitulo_2.json     # A guarda
+    └── capitulo_3.json     # O mapa
 ```
 
-## Sprint 2 — o que entrou no protótipo
+## Sprints (resumo)
 
-| Issue | Item | Como testar |
-|-------|------|-------------|
-| GDP-30 | Reiniciar capítulo atual | Botão **↺** no canto superior direito |
-| GDP-32 | Expansão da narrativa | Novos diálogos em `capitulo_1.json` e `capitulo_2.json` |
-| GDP-19 / GDP-20 | Mini-jogos integrados | Cenas `tipo: "minijogo"` (trilha / sala dos selos) |
+| Sprint | Foco |
+|--------|------|
+| 1 | Tela base, motor de interface, cenas JSON, navegação |
+| 2 | Capítulos, save, reinício, mini-jogos, game over |
+| 3 | Identidade visual, menu, opções, créditos, HUD |
+| Evolução atual | Criação de personagem, atributos, ramificações, modal, aviso de capítulo |
 
-## Sprint 1 — responsabilidades (resumo)
+## Equipe
 
-| Issue | Item | Observação |
-|-------|------|------------|
-| GDP-9 | Tela base no navegador | Área do jogo + fundo estático |
-| GDP-5 / GDP-7 | Narrativa + carregador JSON | Formato e leitura das cenas |
-| GDP-10 / GDP-8 | Interface de escolhas + motor | Protótipo em `web/` |
-| GDP-13 | Navegação entre cenas | Hoje: `navegadorSimples.js` |
-
-## Contrato da interface (GDP-8)
-
-- `mostrarCena(cena)` — exibe texto e escolhas  
-- `aoEscolher(id)` — notifica a escolha do jogador  
-
-Formato da cena: ver `web/data/cenas-teste.json`.
+- Matheus Cardoso Pereira Santos
+- Fatima Zahraa Bassam Nesser
+- Laura Maria Howeler
+- Tamara Aline Tafarel
 
 ## Gestão do projeto
 
-- Jira: projeto GDP  
-- Épico ativo: MVP - Escopo Reduzido  
-- Épico adiado: Fora do escopo do semestre  
-- Documentação de interface: Confluence (página da GDP-10)
+- Jira: projeto GDP
+- Repositório: [GP45S-Trabalho-Final](https://github.com/mazeta1910/GP45S-Trabalho-Final)
