@@ -16,7 +16,8 @@ import {
  *   opcoes: import("./opcoes.js").OpcoesJogo,
  *   onNovoJogo: (personagem: import("./personagem.js").Personagem) => void,
  *   onContinuar: () => void,
- *   temSave: boolean
+ *   temSave: boolean,
+ *   modal?: { alerta: (mensagem: string, opcoes?: object) => Promise<void> }
  * }} cfg
  */
 export function configurarMenuPrincipal({
@@ -25,6 +26,7 @@ export function configurarMenuPrincipal({
   onNovoJogo,
   onContinuar,
   temSave,
+  modal,
 }) {
   const btnContinuar = raizEl.querySelector("#btn-continuar");
   const btnNovoJogo = raizEl.querySelector("#btn-novo-jogo");
@@ -155,16 +157,24 @@ export function configurarMenuPrincipal({
   });
 
   btnConfirmarPersonagem?.addEventListener("click", () => {
-    if (pontosRestantes() !== 0) {
-      alert(`Distribua todos os ${PONTOS_ATRIBUTOS} pontos de atributo.`);
-      return;
-    }
-    const personagem = lerFormularioPersonagem();
-    if (!personagem) {
-      alert("Preencha um nome e confirme gênero, origem e posição social.");
-      return;
-    }
-    onNovoJogo(personagem);
+    void (async () => {
+      if (pontosRestantes() !== 0) {
+        await modal?.alerta(`Distribua todos os ${PONTOS_ATRIBUTOS} pontos de atributo.`);
+        return;
+      }
+      const personagem = lerFormularioPersonagem();
+      if (!personagem) {
+        const semNome = !(inputNome?.value ?? "").trim();
+        await modal?.alerta(
+          semNome
+            ? "Digite um nome para o personagem."
+            : "Confirme gênero, origem e posição social."
+        );
+        if (semNome) inputNome?.focus();
+        return;
+      }
+      onNovoJogo(personagem);
+    })();
   });
 
   btnCreditos?.addEventListener("click", () => mostrarPainel("creditos"));

@@ -5,6 +5,7 @@ import { GravadorArquivos } from "./gravadorArquivos.js";
 import { OpcoesJogo } from "./opcoes.js";
 import { configurarMenuPrincipal } from "./menuPrincipal.js";
 import { normalizarFlags, normalizarPersonagem, resumoPersonagem } from "./personagem.js";
+import { criarModal } from "./modal.js";
 
 const textoEl = document.getElementById("texto-cena");
 const areaEscolhasEl = document.getElementById("area-escolhas");
@@ -18,6 +19,10 @@ const caixaDialogoEl = document.querySelector(".caixa-dialogo");
 const telaInicialEl = document.getElementById("tela-inicial");
 const avisoCapituloEl = document.getElementById("aviso-capitulo");
 const avisoCapituloTituloEl = document.getElementById("aviso-capitulo-titulo");
+const modalJogoEl = document.getElementById("modal-jogo");
+const modalTituloEl = document.getElementById("modal-titulo");
+const modalTextoEl = document.getElementById("modal-texto");
+const modalAcoesEl = document.getElementById("modal-acoes");
 
 /** @type {{ motor: import("./motorInterface.js").MotorInterface, navegador: import("./navegadorSimples.js").NavegadorSimples } | null} */
 let jogoAtual = null;
@@ -124,17 +129,30 @@ async function iniciar() {
     const opcoes = new OpcoesJogo();
     window.gdpOpcoes = opcoes;
 
+    const modal = criarModal({
+      raizEl: modalJogoEl,
+      tituloEl: modalTituloEl,
+      textoEl: modalTextoEl,
+      acoesEl: modalAcoesEl,
+    });
+
     botaoMenuEl?.addEventListener("click", () => {
-      botaoMenuEl.blur();
-      if (!confirm("Deseja mesmo voltar ao menu principal?")) return;
-      voltarAoMenu();
+      void (async () => {
+        botaoMenuEl.blur();
+        const ok = await modal.confirmar("Deseja mesmo voltar ao menu principal?");
+        if (!ok) return;
+        voltarAoMenu();
+      })();
     });
 
     botaoReiniciarCapituloEl?.addEventListener("click", () => {
-      botaoReiniciarCapituloEl.blur();
-      if (!jogoAtual?.navegador) return;
-      if (!confirm("Reiniciar este capítulo? Você volta para a primeira cena dele.")) return;
-      jogoAtual.navegador.reiniciarCapitulo();
+      void (async () => {
+        botaoReiniciarCapituloEl.blur();
+        if (!jogoAtual?.navegador) return;
+        const ok = await modal.confirmar("Reiniciar este capítulo? Você volta para a primeira cena dele.");
+        if (!ok) return;
+        jogoAtual.navegador.reiniciarCapitulo();
+      })();
     });
 
     async function entrarNoJogo({ continuarSave, personagemNovo = null }) {
@@ -166,7 +184,7 @@ async function iniciar() {
       }
 
       if (!personagem) {
-        alert("Não há personagem válido. Crie um novo jogo.");
+        await modal.alerta("Não há personagem válido. Crie um novo jogo.");
         return;
       }
 
@@ -196,6 +214,7 @@ async function iniciar() {
       raizEl: telaInicialEl,
       opcoes,
       temSave: gravador.existe(),
+      modal,
       onNovoJogo: (personagem) => void entrarNoJogo({ continuarSave: false, personagemNovo: personagem }),
       onContinuar: () => void entrarNoJogo({ continuarSave: true }),
     });
