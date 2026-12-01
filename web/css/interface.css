@@ -106,6 +106,114 @@ body {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
+.btn-reiniciar {
+  position: absolute;
+  top: 2.5%;
+  right: 3.5%;
+  z-index: 3;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--botao-borda);
+  background: var(--botao);
+  color: var(--texto);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-reiniciar:hover,
+.btn-reiniciar:focus-visible {
+  background: var(--botao-hover);
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.area-minijogo {
+  position: absolute;
+  inset: 12% 8% 28%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+}
+
+.area-minijogo[hidden] {
+  display: none !important;
+}
+
+.minijogo-painel {
+  width: min(520px, 100%);
+  padding: 1rem 1.1rem;
+  background: var(--caixa);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.minijogo-titulo {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.minijogo-instrucao {
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  line-height: 1.4;
+}
+
+.minijogo-trilha {
+  position: relative;
+  height: 1.1rem;
+  border: 1px solid var(--botao-borda);
+  background: #151a24;
+  overflow: hidden;
+}
+
+.minijogo-zona {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36%;
+  width: 28%;
+  background: rgba(120, 160, 120, 0.45);
+}
+
+.minijogo-marcador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.35rem;
+  margin-left: -0.175rem;
+  background: #f2f0ea;
+}
+
+.minijogo-agir {
+  align-self: flex-start;
+}
+
+.minijogo-tentativas {
+  font-size: 0.85rem;
+  color: #e2c08d;
+}
+
+.minijogo-ordem,
+.minijogo-progresso {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.minijogo-puzzle-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.minijogo-selo {
+  min-width: 2.4rem;
+  font-size: 1.1rem;
+}
+
 .caixa-dialogo {
   position: absolute;
   left: 4%;

@@ -9,8 +9,8 @@ const mensagemErroEl = document.getElementById("mensagem-erro");
 const rotuloCapituloEl = document.getElementById("rotulo-capitulo");
 const botaoRecomecarEl = document.getElementById("botao-recomecar");
 const botaoReiniciarCapituloEl = document.getElementById("botao-reiniciar-capitulo");
-
-// Elementos do Menu Inicial (Task 10)
+const minijogoEl = document.getElementById("area-minijogo");
+const caixaDialogoEl = document.querySelector(".caixa-dialogo");
 const telaInicialEl = document.getElementById("tela-inicial");
 const btnContinuarEl = document.getElementById("btn-continuar");
 const btnNovoJogoEl = document.getElementById("btn-novo-jogo");
@@ -27,19 +27,22 @@ function atualizarRotuloCapitulo(capitulo) {
   rotuloCapituloEl.textContent = titulo ? `Capítulo: ${titulo}` : "";
 }
 
+function aoMudarCena(cena) {
+  if (!caixaDialogoEl) return;
+  caixaDialogoEl.hidden = cena?.tipo === "minijogo";
+}
+
 async function iniciar() {
   try {
     const indice = await carregarIndice();
     const gravador = new GravadorArquivos({ onErro: mostrarErro });
 
-    // Botão "Recomeçar": apaga o save e reinicia o jogo do começo.
     botaoRecomecarEl?.addEventListener("click", () => {
       if (!confirm("Recomeçar do início? O progresso salvo será apagado.")) return;
       gravador.apagar();
       location.reload();
     });
 
-    // Se já existir save, mostra o botão "Continuar" no menu inicial
     if (gravador.existe()) {
       btnContinuarEl.hidden = false;
     }
@@ -71,19 +74,19 @@ async function iniciar() {
       const navegador = new NavegadorSimples(motor, capituloInicial, {
         onErro: mostrarErro,
         onCapitulo: atualizarRotuloCapitulo,
+        onCena: aoMudarCena,
         carregarCapituloPorId: (id) => carregarCapitulo(indice, id),
         gravador,
         cenaInicial,
+        minijogoEl,
       });
 
-      // Botão "Reiniciar capítulo": volta à primeira cena do capítulo atual.
       botaoReiniciarCapituloEl?.addEventListener("click", () => {
         botaoReiniciarCapituloEl.blur();
         if (!confirm("Reiniciar este capítulo? Você volta para a primeira cena dele.")) return;
         navegador.reiniciarCapitulo();
       });
 
-      // Esconde o menu inicial e revela o jogo
       telaInicialEl.hidden = true;
     }
 

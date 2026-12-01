@@ -31,18 +31,27 @@ web/
 ├── css/interface.css
 ├── js/
 │   ├── motorInterface.js      # GDP-8 — Motor de interface
-│   ├── navegadorSimples.js    # GDP-13 + troca de capítulo
+│   ├── navegadorSimples.js    # GDP-13 + capítulos + mini-jogos
 │   ├── carregadorCapitulos.js # GDP-17 — índice + um capítulo por vez
+│   ├── minijogoTiming.js      # GDP-19/20 — mini-jogo de timing
 │   └── main.js
 ├── data/
 │   ├── cenas-teste.json       # legado (Sprint 1)
-│   └── capitulos/             # GDP-17
+│   └── capitulos/             # GDP-17 / GDP-32
 │       ├── indice.json
 │       ├── capitulo_1.json
 │       └── capitulo_2.json
 ├── GDP-8-MOTOR-INTERFACE.md
 └── GDP-17-CAPITULOS.md
 ```
+
+## Sprint 2 — o que entrou no protótipo
+
+| Issue | Item | Como testar |
+|-------|------|-------------|
+| GDP-30 | Reiniciar capítulo atual | Botão **↺** no canto superior direito |
+| GDP-32 | Expansão da narrativa | Novos diálogos em `capitulo_1.json` e `capitulo_2.json` |
+| GDP-19 / GDP-20 | Mini-jogos integrados | Cenas `tipo: "minijogo"` (trilha / sala dos selos) |
 
 ## Sprint 1 — responsabilidades (resumo)
 

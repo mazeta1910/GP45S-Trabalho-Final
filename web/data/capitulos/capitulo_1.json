@@ -6,7 +6,7 @@
     {
       "id": "cena_01",
       "cenario": "estrada",
-      "texto": "Na estrada, um estranho ferido pede ajuda. Ao longe, você ouve os passos de quem o persegue.",
+      "texto": "O vento cortante varre a estrada de terra. À sua frente, um estranho ferido cambaleia e estende a mão. Ao longe, passos acelerados ecoam entre as árvores.",
       "escolhas": [
         { "id": "a", "texto": "Ajudar o estranho", "proxima": "cena_02" },
         { "id": "b", "texto": "Seguir viagem", "proxima": "cena_03" },
@@ -16,26 +16,89 @@
     {
       "id": "cena_02",
       "cenario": "estrada",
-      "texto": "Você ajuda o estranho a se levantar. Ele agradece e promete retribuir um dia. Ao longe, tochas da guarda se aproximam.",
+      "texto": "Você passa o braço dele sobre seus ombros. — \"Obrigado… a guarda não pode me encontrar\", ele sussurra. Tochas surgem na curva da estrada.",
       "escolhas": [
-        { "id": "a", "texto": "Ir ao encontro da guarda", "proxima": "capitulo:capitulo_2" }
+        { "id": "a", "texto": "Perguntar por que o perseguem", "proxima": "cena_05" },
+        { "id": "b", "texto": "Levá-lo para o mato", "proxima": "cena_06" }
       ]
     },
     {
       "id": "cena_03",
       "cenario": "floresta",
-      "texto": "Você segue em frente. Os gritos ficam distantes, mas o brasão da guarda aparece na próxima curva.",
+      "texto": "Você aperta o passo. Os gritos ficam para trás, mas a culpa pesa. Mais adiante, um posto da guarda bloqueia a estrada principal.",
       "escolhas": [
-        { "id": "a", "texto": "Continuar pela estrada", "proxima": "capitulo:capitulo_2" }
+        { "id": "a", "texto": "Seguir mesmo assim", "proxima": "cena_07" },
+        { "id": "b", "texto": "Voltar e ajudar", "proxima": "cena_02" }
       ]
     },
     {
       "id": "cena_04",
       "cenario": "floresta",
-      "texto": "Escondido, você vê os perseguidores passarem com o brasão da guarda real. Eles seguem para o posto avançado.",
+      "texto": "Abaixado atrás de um tronco, você vê três guardas com o brasão real. Um deles murmura: — \"Ele carrega o selo. Sem prisioneiros.\"",
       "escolhas": [
-        { "id": "a", "texto": "Seguir os guardas", "proxima": "capitulo:capitulo_2" },
+        { "id": "a", "texto": "Seguir os guardas em silêncio", "proxima": "cena_minijogo_trilha" },
         { "id": "b", "texto": "Voltar para o estranho", "proxima": "cena_02" }
+      ]
+    },
+    {
+      "id": "cena_05",
+      "cenario": "estrada",
+      "texto": "— \"Roubei um mapa… ou talvez me acusem de ter roubado\", ele responde com um sorriso torto. — \"Se me entregar, talvez te paguem bem.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Prometer protegê-lo", "proxima": "cena_06" },
+        { "id": "b", "texto": "Considerar entregá-lo", "proxima": "cena_07" }
+      ]
+    },
+    {
+      "id": "cena_06",
+      "cenario": "floresta",
+      "texto": "Vocês avançam pela beira da floresta. O cheiro de fumaça indica o posto avançado. Para chegar perto sem alarme, será preciso atravessar a trilha vigiada.",
+      "escolhas": [
+        { "id": "a", "texto": "Tentar atravessar sem ser visto", "proxima": "cena_minijogo_trilha" }
+      ]
+    },
+    {
+      "id": "cena_07",
+      "cenario": "posto_guarda",
+      "texto": "O posto da guarda surge à frente. Soldados revistam viajantes. Não há como passar sem chamar atenção — a não ser que você use o momento certo.",
+      "escolhas": [
+        { "id": "a", "texto": "Aguardar a troca de turno", "proxima": "cena_minijogo_trilha" }
+      ]
+    },
+    {
+      "id": "cena_minijogo_trilha",
+      "tipo": "minijogo",
+      "minijogo": "timing",
+      "cenario": "floresta",
+      "maxFalhas": 3,
+      "texto": "Aguarde o marcador na zona clara e pressione Espaço (ou Agir) para atravessar a trilha sem ser notado.",
+      "sucesso": "cena_08_sucesso",
+      "falha": "cena_08_falha",
+      "gameOver": "game_over"
+    },
+    {
+      "id": "cena_08_sucesso",
+      "cenario": "posto_guarda",
+      "texto": "Você passa como sombra. Ninguém grita. À frente, o portão do posto ainda está entreaberto.",
+      "escolhas": [
+        { "id": "a", "texto": "Entrar no posto da guarda", "proxima": "capitulo:capitulo_2" }
+      ]
+    },
+    {
+      "id": "cena_08_falha",
+      "cenario": "floresta",
+      "texto": "Uma tocha gira na sua direção. — \"Quem vai lá?\" Seu coração dispara. Ainda dá para tentar outra vez… com menos margem de erro.",
+      "escolhas": [
+        { "id": "a", "texto": "Tentar atravessar de novo", "proxima": "cena_minijogo_trilha" },
+        { "id": "b", "texto": "Recuar e esperar", "proxima": "cena_07" }
+      ]
+    },
+    {
+      "id": "game_over",
+      "cenario": "floresta",
+      "texto": "Game over. A guarda cerca a trilha. Gritos, correntes, e a jornada termina aqui — pelo menos nesta tentativa.",
+      "escolhas": [
+        { "id": "a", "texto": "Reiniciar o capítulo", "proxima": "cena_01" }
       ]
     }
   ]

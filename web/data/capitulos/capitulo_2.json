@@ -6,32 +6,114 @@
     {
       "id": "cena_01",
       "cenario": "posto_guarda",
-      "texto": "No posto da guarda, um oficial interroga os viajantes. Ele fixa o olhar em você.",
+      "texto": "No pátio do posto, o cheiro de metal e lama mistura-se ao barulho de botas. Um oficial de capa escura levanta a mão e aponta para você: — \"Documentos. Agora.\"",
       "escolhas": [
         { "id": "a", "texto": "Cooperar com o oficial", "proxima": "cena_02" },
-        { "id": "b", "texto": "Mentir sobre o estranho", "proxima": "cena_03" }
+        { "id": "b", "texto": "Mentir sobre o estranho", "proxima": "cena_03" },
+        { "id": "c", "texto": "Pedir para falar em particular", "proxima": "cena_04" }
       ]
     },
     {
       "id": "cena_02",
       "cenario": "posto_guarda",
-      "texto": "Você conta o que viu. O oficial anota tudo e libera a passagem — por enquanto.",
+      "texto": "Você conta o que viu na estrada, sem inventar heroísmo. O oficial anota cada palavra. — \"Útil. Mas ainda não está livre.\" Ele olha para a sala dos selos.",
       "escolhas": [
-        { "id": "a", "texto": "Encerrar o capítulo", "proxima": "fim" }
+        { "id": "a", "texto": "Oferecer ajuda na sala dos selos", "proxima": "cena_05" },
+        { "id": "b", "texto": "Pedir para seguir viagem", "proxima": "cena_06" }
       ]
     },
     {
       "id": "cena_03",
       "cenario": "interrogatorio",
-      "texto": "Sua mentira não convence. Dois guardas se aproximam, e a tensão sobe.",
+      "texto": "— \"Não vi ninguém\", você diz. O oficial ergue uma sobrancelha. Dois guardas fecham o cerco. — \"Interessante. O ferido descreveu alguém parecido com você.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Manter a mentira", "proxima": "cena_07" },
+        { "id": "b", "texto": "Corrigir a história", "proxima": "cena_02" }
+      ]
+    },
+    {
+      "id": "cena_04",
+      "cenario": "posto_guarda",
+      "texto": "Num canto do pátio, o oficial baixia a voz: — \"Há um mapa desaparecido. Quem o trouxer limpa o nome… ou compra silêncio.\" Ele espera sua resposta.",
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar procurar o mapa", "proxima": "cena_05" },
+        { "id": "b", "texto": "Recusar e se afastar", "proxima": "cena_06" }
+      ]
+    },
+    {
+      "id": "cena_05",
+      "cenario": "interrogatorio",
+      "texto": "A sala dos selos cheira a cera quente. Sobre a mesa, quatro símbolos precisam ser pressionados na ordem certa para abrir a gaveta do mapa.",
+      "escolhas": [
+        { "id": "a", "texto": "Tentar o puzzle dos selos", "proxima": "cena_minijogo_selo" }
+      ]
+    },
+    {
+      "id": "cena_06",
+      "cenario": "posto_guarda",
+      "texto": "Você tenta sair, mas um soldado bloqueia o portão. — \"Ninguém parte sem o visto do oficial.\" A única saída parece ser provar utilidade… ou sorte.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar e ajudar na sala dos selos", "proxima": "cena_05" }
+      ]
+    },
+    {
+      "id": "cena_07",
+      "cenario": "interrogatorio",
+      "texto": "A mentira endurece o ar. O oficial faz um gesto e os guardas empurram você para um corredor estreito. — \"Prove que serve para alguma coisa.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar o teste na sala dos selos", "proxima": "cena_minijogo_selo" }
+      ]
+    },
+    {
+      "id": "cena_minijogo_selo",
+      "tipo": "minijogo",
+      "minijogo": "puzzle",
+      "cenario": "interrogatorio",
+      "maxFalhas": 3,
+      "sequencia": ["✦", "◆", "○", "▲"],
+      "texto": "Repita a sequência dos selos. Um clique errado conta como falha.",
+      "sucesso": "cena_08_sucesso",
+      "falha": "cena_08_falha",
+      "gameOver": "game_over"
+    },
+    {
+      "id": "cena_08_sucesso",
+      "cenario": "interrogatorio",
+      "texto": "A gaveta cede. Dentro há um fragmento de mapa marcado com o mesmo brasão da estrada. O oficial solta um assobio baixo. — \"Talvez eu tenha errado a seu respeito.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Perguntar sobre o estranho", "proxima": "cena_09" },
+        { "id": "b", "texto": "Guardar o fragmento e partir", "proxima": "fim" }
+      ]
+    },
+    {
+      "id": "cena_08_falha",
+      "cenario": "interrogatorio",
+      "texto": "A sequência falha e a trava range. O oficial observa em silêncio. — \"Mais um erro… e não haverá conversa.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Tentar o puzzle de novo", "proxima": "cena_minijogo_selo" },
+        { "id": "b", "texto": "Desistir e sair sob vigilância", "proxima": "fim" }
+      ]
+    },
+    {
+      "id": "cena_09",
+      "cenario": "posto_guarda",
+      "texto": "— \"O ferido não era só um ladrão\", diz o oficial. — \"Ele era um mensageiro. E mensageiros mortos contam segredos demais.\" Ele devolve seu caminho livre.",
       "escolhas": [
         { "id": "a", "texto": "Encerrar o capítulo", "proxima": "fim" }
       ]
     },
     {
+      "id": "game_over",
+      "cenario": "interrogatorio",
+      "texto": "Game over. O alarme ecoa pelo posto. Você é imobilizado antes de alcançar a saída. Nesta tentativa, a jornada acaba aqui.",
+      "escolhas": [
+        { "id": "a", "texto": "Reiniciar o capítulo", "proxima": "cena_01" }
+      ]
+    },
+    {
       "id": "fim",
       "cenario": "fim",
-      "texto": "Fim da demonstração dos capítulos. (GDP-17)",
+      "texto": "O portão se abre para a estrada novamente. O que você faz com o que viu — e com o que escondeu — fica para a próxima jornada.",
       "escolhas": []
     }
   ]
