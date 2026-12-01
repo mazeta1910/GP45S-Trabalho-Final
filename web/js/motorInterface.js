@@ -1,27 +1,38 @@
-export const MAX_ESCOLHAS = 4;
+export const MAX_ESCOLHAS = 7;
 
 /**
-- Motor de interface (GDP-8).
+ * Motor de interface (GDP-8 + GDP-37).
  *
-- Contrato público:
-- - mostrarCena(cena)  → exibe texto e botões (2 a 4 escolhas)
-- - aoEscolher(fn)     → registra callback chamado com o id da escolha
-- - limpar()           → limpa texto e botões
-- - destruir()         → remove listeners
- *
-- Entrada de teclado: teclas 1–4 (e numpad) selecionam a escolha correspondente.
+ * Contrato:
+ * - mostrarCena(cena)
+ * - aoEscolher(fn)
+ * - limpar() / destruir()
  */
 export class MotorInterface {
   /**
-- @param {{ textoEl: HTMLElement, areaEscolhasEl: HTMLElement, cenarioEl?: HTMLElement | null }} refs
+   * @param {{
+   *   textoEl: HTMLElement,
+   *   areaEscolhasEl: HTMLElement,
+   *   personagemEl?: HTMLElement | null,
+   *   caixaEl?: HTMLElement | null,
+   *   cenarioEl?: HTMLElement | null
+   * }} refs
    */
-  constructor({ textoEl, areaEscolhasEl, cenarioEl = document.querySelector(".cenario") }) {
+  constructor({
+    textoEl,
+    areaEscolhasEl,
+    personagemEl = document.getElementById("nome-personagem"),
+    caixaEl = document.querySelector(".caixa-dialogo"),
+    cenarioEl = document.querySelector(".cenario"),
+  }) {
     if (!textoEl || !areaEscolhasEl) {
       throw new Error("MotorInterface: informe textoEl e areaEscolhasEl.");
     }
 
     this.textoEl = textoEl;
     this.areaEscolhasEl = areaEscolhasEl;
+    this.personagemEl = personagemEl;
+    this.caixaEl = caixaEl;
     this.cenarioEl = cenarioEl;
     this.cenarioAtual = null;
     this.cenaAtual = null;
@@ -33,7 +44,7 @@ export class MotorInterface {
   }
 
   /**
-- @param {(idEscolha: string) => void} callback
+   * @param {(idEscolha: string) => void} callback
    */
   aoEscolher(callback) {
     if (typeof callback !== "function") {
@@ -43,7 +54,13 @@ export class MotorInterface {
   }
 
   /**
-- @param {{ id?: string, texto?: string, cenario?: string, escolhas?: Array<{ id: string, texto: string, proxima?: string }> }} cena
+   * @param {{
+   *   id?: string,
+   *   texto?: string,
+   *   personagem?: string,
+   *   cenario?: string,
+   *   escolhas?: Array<{ id: string, texto: string, proxima?: string }>
+   * }} cena
    */
   mostrarCena(cena) {
     if (!cena || typeof cena !== "object") {
@@ -54,21 +71,33 @@ export class MotorInterface {
 
     this._bloqueado = false;
     this.cenaAtual = cena;
+
+    if (this.personagemEl) {
+      const nome = typeof cena.personagem === "string" ? cena.personagem.trim() : "";
+      this.personagemEl.hidden = !nome;
+      this.personagemEl.textContent = nome;
+    }
+
     this.textoEl.textContent = cena.texto ?? "";
     this.areaEscolhasEl.replaceChildren();
+
+    if (this.caixaEl) {
+      this.caixaEl.classList.remove("caixa-dialogo--entrar");
+      void this.caixaEl.offsetWidth;
+      this.caixaEl.classList.add("caixa-dialogo--entrar");
+    }
 
     const escolhas = Array.isArray(cena.escolhas)
       ? cena.escolhas.slice(0, MAX_ESCOLHAS)
       : [];
 
     escolhas.forEach((escolha, indice) => {
-      if (!escolha?.id || typeof escolha.texto !== "string") {
-        return;
-      }
+      if (!escolha?.id || typeof escolha.texto !== "string") return;
 
       const botao = document.createElement("button");
       botao.type = "button";
       botao.className = "botao-escolha";
+      botao.style.setProperty("--atraso", `${indice * 60}ms`);
       botao.dataset.escolhaId = escolha.id;
       botao.setAttribute("aria-label", `Escolha ${indice + 1}: ${escolha.texto}`);
       botao.textContent = `[${indice + 1}] ${escolha.texto}`;
@@ -82,8 +111,6 @@ export class MotorInterface {
 
     this.cenarioAtual = novoCenario;
     this.cenarioEl.dataset.cenario = novoCenario;
-
-    // Reinicia a animação de fade sempre que o cenário muda
     this.cenarioEl.classList.remove("fade-ativo");
     void this.cenarioEl.offsetWidth;
     this.cenarioEl.classList.add("fade-ativo");
@@ -94,6 +121,10 @@ export class MotorInterface {
     this._bloqueado = false;
     this.textoEl.textContent = "";
     this.areaEscolhasEl.replaceChildren();
+    if (this.personagemEl) {
+      this.personagemEl.hidden = true;
+      this.personagemEl.textContent = "";
+    }
   }
 
   destruir() {
@@ -109,7 +140,6 @@ export class MotorInterface {
       return;
     }
 
-    // Evita clique + tecla no mesmo instante.
     this._bloqueado = true;
     this.cenaAtual = null;
     this._desabilitarBotoes();
@@ -117,17 +147,14 @@ export class MotorInterface {
   }
 
   _desabilitarBotoes() {
-    this.areaEscolhasEl
-      .querySelectorAll("button.botao-escolha")
-      .forEach((botao) => {
-        botao.disabled = true;
-      });
+    this.areaEscolhasEl.querySelectorAll("button.botao-escolha").forEach((botao) => {
+      botao.disabled = true;
+    });
   }
 
   _onKeyDown(evento) {
     if (this._bloqueado || !this.cenaAtual?.escolhas?.length) return;
 
-    // Ignora se o foco está em um campo de texto.
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
 
@@ -136,10 +163,16 @@ export class MotorInterface {
       Digit2: 1,
       Digit3: 2,
       Digit4: 3,
+      Digit5: 4,
+      Digit6: 5,
+      Digit7: 6,
       Numpad1: 0,
       Numpad2: 1,
       Numpad3: 2,
       Numpad4: 3,
+      Numpad5: 4,
+      Numpad6: 5,
+      Numpad7: 6,
     };
 
     const indice = mapa[evento.code];

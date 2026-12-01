@@ -40,7 +40,7 @@ export function iniciarMinijogoTiming({
     aviso.className = "minijogo-tentativas";
     aviso.textContent =
       tentativasRestantes <= 1
-        ? "Última tentativa — falhar agora é game over."
+        ? "Última tentativa: falhar agora é game over."
         : `Tentativas restantes após esta: ${tentativasRestantes - 1}`;
     painel.append(titulo, texto, aviso);
   } else {

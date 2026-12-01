@@ -1,65 +1,209 @@
 {
   "id": "capitulo_2",
   "titulo": "A guarda",
-  "cenaInicial": "cena_01",
+  "cenaInicial": "cena_protegeu",
+  "entradas": [
+    { "se": { "rota": "trair" }, "cena": "cena_traiu" },
+    { "se": { "rota": "abandonar" }, "cena": "cena_abandonou" },
+    { "se": { "rota": "espiar" }, "cena": "cena_espiou" },
+    { "se": { "rota": "proteger" }, "cena": "cena_protegeu" }
+  ],
   "cenas": [
     {
-      "id": "cena_01",
+      "id": "cena_protegeu",
       "cenario": "posto_guarda",
-      "texto": "No pátio do posto, o cheiro de metal e lama mistura-se ao barulho de botas. Um oficial de capa escura levanta a mão e aponta para você: — \"Documentos. Agora.\"",
+      "personagem": "Oficial",
+      "texto": "No pátio do posto, o cheiro de metal e lama mistura-se ao barulho de botas. Um oficial de capa escura aponta para você: \"Documentos. Agora.\"",
+      "textos": [
+        {
+          "se": { "genero": "feminino", "origem": "estrangeiro" },
+          "texto": "No pátio, o oficial nem disfarça o desprezo. \"Mulher de fora… documentos. E não finja dignidade aqui.\""
+        },
+        {
+          "se": { "genero": "feminino" },
+          "texto": "No pátio, o oficial te interrompe no meio do caminho. \"Mulher sozinha no posto? Documentos. Rápido.\""
+        },
+        {
+          "se": { "origem": "estrangeiro" },
+          "texto": "No pátio, o oficial franze o nariz. \"Sotaque de fora. Documentos. E fica quieto enquanto eu leio.\""
+        },
+        {
+          "se": { "classe": "nobre" },
+          "texto": "No pátio, o oficial hesita ao notar seu porte. \"Perdão… documentos, por favor. O protocolo vale para todos.\""
+        }
+      ],
       "escolhas": [
-        { "id": "a", "texto": "Cooperar com o oficial", "proxima": "cena_02" },
-        { "id": "b", "texto": "Mentir sobre o estranho", "proxima": "cena_03" },
-        { "id": "c", "texto": "Pedir para falar em particular", "proxima": "cena_04" }
+        { "id": "a", "texto": "Cooperar sem citar o estranho", "proxima": "cena_coopera", "marca": { "mentiu": false } },
+        { "id": "b", "texto": "Mentir e negar qualquer encontro", "proxima": "cena_mentira", "marca": { "mentiu": true } },
+        { "id": "c", "texto": "Pedir para falar em particular", "proxima": "cena_nobre", "se": { "classe": "nobre" } },
+        { "id": "d", "texto": "Insistir em respeito", "proxima": "cena_mentira", "se": { "genero": "feminino" }, "marca": { "mentiu": true } },
+        { "id": "e", "texto": "Mostrar que conhece as leis locais", "proxima": "cena_coopera", "se": { "origem": "local" } },
+        { "id": "f", "texto": "Persuadir com jeito (CAR)", "proxima": "cena_persuadir", "se": { "carismaMin": 3 } },
+        { "id": "g", "texto": "Usar a boa aparência (APA)", "proxima": "cena_aparencia", "se": { "aparenciaMin": 3 } }
       ]
     },
     {
-      "id": "cena_02",
+      "id": "cena_abandonou",
       "cenario": "posto_guarda",
-      "texto": "Você conta o que viu na estrada, sem inventar heroísmo. O oficial anota cada palavra. — \"Útil. Mas ainda não está livre.\" Ele olha para a sala dos selos.",
+      "personagem": "Soldado",
+      "texto": "Um soldado cospe no chão e aponta para uma cela aberta. \"Pegamos o rato da estrada. Você passou por lá. Viu alguma coisa?\"",
       "escolhas": [
-        { "id": "a", "texto": "Oferecer ajuda na sala dos selos", "proxima": "cena_05" },
-        { "id": "b", "texto": "Pedir para seguir viagem", "proxima": "cena_06" }
+        { "id": "a", "texto": "Admitir que o viu e seguiu em frente", "proxima": "cena_culpa", "marca": { "mentiu": false } },
+        { "id": "b", "texto": "Fingir que não viu nada", "proxima": "cena_mentira", "marca": { "mentiu": true } },
+        { "id": "c", "texto": "Perguntar se ainda está vivo", "proxima": "cena_culpa", "marca": { "perguntouPeloEstranho": true } },
+        { "id": "d", "texto": "Convencer que só estava de passagem (CAR)", "proxima": "cena_persuadir", "se": { "carismaMin": 3 } }
       ]
     },
     {
-      "id": "cena_03",
+      "id": "cena_espiou",
+      "cenario": "posto_guarda",
+      "personagem": "Oficial",
+      "texto": "O oficial te encara tempo demais. \"Andou rondando a trilha. Ou é caçador, ou escuta demais. Fale.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Contar a ordem \"sem prisioneiros\"", "proxima": "cena_chantagem", "marca": { "usouSegredo": true } },
+        { "id": "b", "texto": "Negar e pedir passagem", "proxima": "cena_mentira", "marca": { "mentiu": true } },
+        { "id": "c", "texto": "Oferecer silêncio em troca de saída", "proxima": "cena_chantagem", "marca": { "usouSegredo": true } }
+      ]
+    },
+    {
+      "id": "cena_traiu",
       "cenario": "interrogatorio",
-      "texto": "— \"Não vi ninguém\", você diz. O oficial ergue uma sobrancelha. Dois guardas fecham o cerco. — \"Interessante. O ferido descreveu alguém parecido com você.\"",
+      "personagem": "Oficial",
+      "texto": "O oficial conta moedas sem olhar para você. \"Bom faro. Mas traidor útil ainda é traidor. Quer o resto do pagamento ou quer sumir?\"",
       "escolhas": [
-        { "id": "a", "texto": "Manter a mentira", "proxima": "cena_07" },
-        { "id": "b", "texto": "Corrigir a história", "proxima": "cena_02" }
+        { "id": "a", "texto": "Aceitar o pagamento e o trabalho sujo", "proxima": "cena_selos_forcado", "marca": { "aceitouPagamento": true } },
+        { "id": "b", "texto": "Recusar o sangue e pedir para ir embora", "proxima": "cena_recusa_traicao", "marca": { "aceitouPagamento": false } }
       ]
     },
     {
-      "id": "cena_04",
+      "id": "cena_coopera",
       "cenario": "posto_guarda",
-      "texto": "Num canto do pátio, o oficial baixia a voz: — \"Há um mapa desaparecido. Quem o trouxer limpa o nome… ou compra silêncio.\" Ele espera sua resposta.",
+      "personagem": "Oficial",
+      "texto": "Você conta o suficiente para parecer útil, sem entregar quem se esconde no barracão. O oficial anota. \"Ainda não está livre.\"",
       "escolhas": [
-        { "id": "a", "texto": "Aceitar procurar o mapa", "proxima": "cena_05" },
-        { "id": "b", "texto": "Recusar e se afastar", "proxima": "cena_06" }
+        { "id": "a", "texto": "Oferecer ajuda na sala dos selos", "proxima": "cena_selos" },
+        { "id": "b", "texto": "Pedir para seguir viagem", "proxima": "cena_bloqueio" }
       ]
     },
     {
-      "id": "cena_05",
+      "id": "cena_culpa",
       "cenario": "interrogatorio",
+      "personagem": "Oficial",
+      "texto": "\"Então deixou um homem sangrando na estrada\", diz o oficial. \"Isso também diz quem você é. Agora prove utilidade ou ocupe a cela ao lado.\"",
+      "textos": [
+        {
+          "se": { "perguntouPeloEstranho": true },
+          "texto": "\"Ainda respira\", responde o oficial, frio. \"Por pouco. Se importa tanto, trabalhe. Ou o enterro fica por sua conta.\""
+        }
+      ],
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar o teste na sala dos selos", "proxima": "cena_selos" },
+        { "id": "b", "texto": "Tentar comprar saída com informações vazias", "proxima": "cena_mentira", "marca": { "mentiu": true } }
+      ]
+    },
+    {
+      "id": "cena_chantagem",
+      "cenario": "interrogatorio",
+      "personagem": "Oficial",
+      "texto": "O ar esfria. \"Palavras perigosas.\" Ele fecha a porta. \"Ou você abre a gaveta dos selos para nós… ou some antes do amanhecer.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Abrir a sala dos selos", "proxima": "cena_selos" },
+        { "id": "b", "texto": "Fugir agora, sem o mapa", "proxima": "cena_fuga", "marca": { "temFragmento": false, "fugiu": true } }
+      ]
+    },
+    {
+      "id": "cena_mentira",
+      "cenario": "interrogatorio",
+      "personagem": "Oficial",
+      "texto": "\"Não vi ninguém\", você diz. O oficial ergue uma sobrancelha. Dois guardas fecham o cerco. \"Interessante. Alguém descreveu alguém parecido com você.\"",
+      "textos": [
+        {
+          "se": { "origem": "estrangeiro" },
+          "texto": "Sua mentira cai mal. \"Gente de fora sempre mente\", cospe o oficial. Dois guardas fecham o cerco."
+        },
+        {
+          "se": { "genero": "feminino" },
+          "texto": "O oficial ri sem humor. \"Acha que vou acreditar em mulher no posto?\" Dois guardas fecham o cerco."
+        },
+        {
+          "se": { "rota": "abandonar" },
+          "texto": "O oficial aponta para a cela. \"O ferido falou de uma figura na estrada. Você.\" A mentira não segura o peso."
+        }
+      ],
+      "escolhas": [
+        { "id": "a", "texto": "Manter a mentira", "proxima": "cena_selos_forcado" },
+        { "id": "b", "texto": "Corrigir a história", "proxima": "cena_coopera", "se": { "rota": "proteger" } },
+        { "id": "c", "texto": "Confessar o abandono", "proxima": "cena_culpa", "se": { "rota": "abandonar" } }
+      ]
+    },
+    {
+      "id": "cena_nobre",
+      "cenario": "posto_guarda",
+      "personagem": "Oficial",
+      "texto": "Num canto do pátio, o oficial baixa a voz: \"Há um mapa desaparecido. Quem o trouxer limpa o nome… ou compra silêncio.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar procurar o mapa", "proxima": "cena_selos" },
+        { "id": "b", "texto": "Recusar e se afastar", "proxima": "cena_bloqueio" }
+      ]
+    },
+    {
+      "id": "cena_persuadir",
+      "cenario": "posto_guarda",
+      "personagem": "Oficial",
+      "texto": "Sua voz encontra o tom certo. O oficial hesita, depois solta o ar. \"Fala bem demais para ser inocente. Ainda assim… a sala dos selos precisa de mãos firmes.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar sem mais perguntas", "proxima": "cena_selos", "marca": { "persuadiu": true } }
+      ]
+    },
+    {
+      "id": "cena_aparencia",
+      "cenario": "posto_guarda",
+      "personagem": "Soldado",
+      "texto": "Um soldado mais novo se adianta antes do oficial. \"Deixa passar a revista completa. Não parece forasteiro perigoso.\" O oficial resmunga, mas cede um pouco.",
+      "textos": [
+        {
+          "se": { "genero": "feminino" },
+          "texto": "O olhar do posto muda. Nem todos os soldados respeitam, mas alguns baixam a guarda. O oficial odeia isso e acelera o protocolo só para terminar logo."
+        }
+      ],
+      "escolhas": [
+        { "id": "a", "texto": "Aproveitar a brecha e ajudar nos selos", "proxima": "cena_selos", "marca": { "usouAparencia": true } },
+        { "id": "b", "texto": "Tentar sair enquanto distraem", "proxima": "cena_bloqueio" }
+      ]
+    },
+    {
+      "id": "cena_bloqueio",
+      "cenario": "posto_guarda",
+      "personagem": "Soldado",
+      "texto": "Você tenta sair, mas um soldado bloqueia o portão. \"Ninguém parte sem o visto do oficial.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar e ajudar na sala dos selos", "proxima": "cena_selos" },
+        { "id": "b", "texto": "Forçar a saída sob risco", "proxima": "cena_fuga", "marca": { "temFragmento": false, "fugiu": true } }
+      ]
+    },
+    {
+      "id": "cena_recusa_traicao",
+      "cenario": "posto_guarda",
+      "personagem": "Narrador",
+      "texto": "Você deixa as moedas sobre a mesa. O oficial não discute: só acena para os guardas. A saída existe, mas a marca da denúncia vai com você.",
+      "escolhas": [
+        { "id": "a", "texto": "Deixar o posto para trás", "proxima": "capitulo:capitulo_3", "marca": { "temFragmento": false, "fugiu": true } }
+      ]
+    },
+    {
+      "id": "cena_selos",
+      "cenario": "interrogatorio",
+      "personagem": "Narrador",
       "texto": "A sala dos selos cheira a cera quente. Sobre a mesa, quatro símbolos precisam ser pressionados na ordem certa para abrir a gaveta do mapa.",
       "escolhas": [
         { "id": "a", "texto": "Tentar o puzzle dos selos", "proxima": "cena_minijogo_selo" }
       ]
     },
     {
-      "id": "cena_06",
-      "cenario": "posto_guarda",
-      "texto": "Você tenta sair, mas um soldado bloqueia o portão. — \"Ninguém parte sem o visto do oficial.\" A única saída parece ser provar utilidade… ou sorte.",
-      "escolhas": [
-        { "id": "a", "texto": "Voltar e ajudar na sala dos selos", "proxima": "cena_05" }
-      ]
-    },
-    {
-      "id": "cena_07",
+      "id": "cena_selos_forcado",
       "cenario": "interrogatorio",
-      "texto": "A mentira endurece o ar. O oficial faz um gesto e os guardas empurram você para um corredor estreito. — \"Prove que serve para alguma coisa.\"",
+      "personagem": "Oficial",
+      "texto": "A mentira endurece o ar. O oficial faz um gesto e os guardas empurram você para o corredor. \"Prove que serve para alguma coisa.\"",
       "escolhas": [
         { "id": "a", "texto": "Aceitar o teste na sala dos selos", "proxima": "cena_minijogo_selo" }
       ]
@@ -71,50 +215,67 @@
       "cenario": "interrogatorio",
       "maxFalhas": 3,
       "sequencia": ["✦", "◆", "○", "▲"],
-      "texto": "Repita a sequência dos selos. Um clique errado conta como falha.",
-      "sucesso": "cena_08_sucesso",
-      "falha": "cena_08_falha",
+      "texto": "Memorize a sequência aleatória dos selos. O tempo depende da sua inteligência. Depois repita sem errar.",
+      "sucesso": "cena_mapa_sucesso",
+      "falha": "cena_mapa_falha",
       "gameOver": "game_over"
     },
     {
-      "id": "cena_08_sucesso",
+      "id": "cena_mapa_sucesso",
       "cenario": "interrogatorio",
-      "texto": "A gaveta cede. Dentro há um fragmento de mapa marcado com o mesmo brasão da estrada. O oficial solta um assobio baixo. — \"Talvez eu tenha errado a seu respeito.\"",
+      "personagem": "Oficial",
+      "texto": "A gaveta cede. Dentro há um fragmento de mapa marcado com o brasão da estrada. O oficial solta um assobio baixo.",
       "escolhas": [
-        { "id": "a", "texto": "Perguntar sobre o estranho", "proxima": "cena_09" },
-        { "id": "b", "texto": "Guardar o fragmento e partir", "proxima": "fim" }
+        { "id": "a", "texto": "Guardar o fragmento e seguir", "proxima": "capitulo:capitulo_3", "marca": { "temFragmento": true } },
+        { "id": "b", "texto": "Entregar o fragmento ao oficial", "proxima": "cena_entrega_oficial", "marca": { "temFragmento": false, "entregouMapa": true } },
+        { "id": "c", "texto": "Perguntar pelo destino do ferido", "proxima": "cena_sobre_ferido", "se": { "rota": "proteger" } }
       ]
     },
     {
-      "id": "cena_08_falha",
+      "id": "cena_mapa_falha",
       "cenario": "interrogatorio",
-      "texto": "A sequência falha e a trava range. O oficial observa em silêncio. — \"Mais um erro… e não haverá conversa.\"",
+      "personagem": "Oficial",
+      "texto": "A sequência falha e a trava range. O oficial observa em silêncio. \"Mais um erro… e não haverá conversa.\"",
       "escolhas": [
         { "id": "a", "texto": "Tentar o puzzle de novo", "proxima": "cena_minijogo_selo" },
-        { "id": "b", "texto": "Desistir e sair sob vigilância", "proxima": "fim" }
+        { "id": "b", "texto": "Fugir sob vigilância", "proxima": "cena_fuga", "marca": { "temFragmento": false, "fugiu": true } }
       ]
     },
     {
-      "id": "cena_09",
+      "id": "cena_sobre_ferido",
       "cenario": "posto_guarda",
-      "texto": "— \"O ferido não era só um ladrão\", diz o oficial. — \"Ele era um mensageiro. E mensageiros mortos contam segredos demais.\" Ele devolve seu caminho livre.",
+      "personagem": "Oficial",
+      "texto": "\"Mensageiro. Não ladrão.\" O oficial devolve o caminho livre, mas segura seu olhar. \"Se ele ainda estiver vivo fora daqui, não será por muito tempo.\"",
       "escolhas": [
-        { "id": "a", "texto": "Encerrar o capítulo", "proxima": "fim" }
+        { "id": "a", "texto": "Sair com o fragmento", "proxima": "capitulo:capitulo_3", "marca": { "temFragmento": true } }
+      ]
+    },
+    {
+      "id": "cena_entrega_oficial",
+      "cenario": "posto_guarda",
+      "personagem": "Oficial",
+      "texto": "Ele guarda o fragmento no peito. \"Esperto. Ou covarde.\" Um visto improvisado te libera pelo portão. Sem mapa, sem dívida. Em tese.",
+      "escolhas": [
+        { "id": "a", "texto": "Deixar o posto", "proxima": "capitulo:capitulo_3" }
+      ]
+    },
+    {
+      "id": "cena_fuga",
+      "cenario": "floresta",
+      "personagem": "Narrador",
+      "texto": "Você corta pela cerca e some na escuridão. Gritos ficam para trás. Sem mapa oficial, só resta o que a memória e a culpa carregam.",
+      "escolhas": [
+        { "id": "a", "texto": "Seguir pela noite", "proxima": "capitulo:capitulo_3" }
       ]
     },
     {
       "id": "game_over",
       "cenario": "interrogatorio",
+      "personagem": "Narrador",
       "texto": "Game over. O alarme ecoa pelo posto. Você é imobilizado antes de alcançar a saída. Nesta tentativa, a jornada acaba aqui.",
       "escolhas": [
-        { "id": "a", "texto": "Reiniciar o capítulo", "proxima": "cena_01" }
+        { "id": "a", "texto": "Reiniciar o capítulo", "proxima": "reiniciar" }
       ]
-    },
-    {
-      "id": "fim",
-      "cenario": "fim",
-      "texto": "O portão se abre para a estrada novamente. O que você faz com o que viu — e com o que escondeu — fica para a próxima jornada.",
-      "escolhas": []
     }
   ]
 }

@@ -6,63 +6,89 @@
     {
       "id": "cena_01",
       "cenario": "estrada",
+      "personagem": "Narrador",
       "texto": "O vento cortante varre a estrada de terra. À sua frente, um estranho ferido cambaleia e estende a mão. Ao longe, passos acelerados ecoam entre as árvores.",
       "escolhas": [
-        { "id": "a", "texto": "Ajudar o estranho", "proxima": "cena_02" },
-        { "id": "b", "texto": "Seguir viagem", "proxima": "cena_03" },
-        { "id": "c", "texto": "Esconder-se e observar", "proxima": "cena_04" }
+        { "id": "a", "texto": "Ajudar o estranho", "proxima": "cena_02", "marca": { "rota": "proteger" } },
+        { "id": "b", "texto": "Seguir viagem", "proxima": "cena_03", "marca": { "rota": "abandonar" } },
+        { "id": "c", "texto": "Esconder-se e observar", "proxima": "cena_04", "marca": { "rota": "espiar" } }
       ]
     },
     {
       "id": "cena_02",
       "cenario": "estrada",
-      "texto": "Você passa o braço dele sobre seus ombros. — \"Obrigado… a guarda não pode me encontrar\", ele sussurra. Tochas surgem na curva da estrada.",
+      "personagem": "Estranho",
+      "texto": "Você passa o braço dele sobre seus ombros. \"Obrigado… a guarda não pode me encontrar\", ele sussurra. Tochas surgem na curva da estrada.",
       "escolhas": [
         { "id": "a", "texto": "Perguntar por que o perseguem", "proxima": "cena_05" },
-        { "id": "b", "texto": "Levá-lo para o mato", "proxima": "cena_06" }
+        { "id": "b", "texto": "Levá-lo para o mato sem perguntas", "proxima": "cena_06", "marca": { "confiaNoEstranho": true } }
       ]
     },
     {
       "id": "cena_03",
       "cenario": "floresta",
+      "personagem": "Narrador",
       "texto": "Você aperta o passo. Os gritos ficam para trás, mas a culpa pesa. Mais adiante, um posto da guarda bloqueia a estrada principal.",
       "escolhas": [
-        { "id": "a", "texto": "Seguir mesmo assim", "proxima": "cena_07" },
-        { "id": "b", "texto": "Voltar e ajudar", "proxima": "cena_02" }
+        { "id": "a", "texto": "Seguir mesmo assim", "proxima": "cena_07_abandono" },
+        { "id": "b", "texto": "Voltar e ajudar", "proxima": "cena_02", "marca": { "rota": "proteger" } }
       ]
     },
     {
       "id": "cena_04",
       "cenario": "floresta",
-      "texto": "Abaixado atrás de um tronco, você vê três guardas com o brasão real. Um deles murmura: — \"Ele carrega o selo. Sem prisioneiros.\"",
+      "personagem": "Guarda",
+      "texto": "Abaixado atrás de um tronco, você vê três guardas com o brasão real. Um deles murmura: \"Ele carrega o selo. Sem prisioneiros.\"",
       "escolhas": [
-        { "id": "a", "texto": "Seguir os guardas em silêncio", "proxima": "cena_minijogo_trilha" },
-        { "id": "b", "texto": "Voltar para o estranho", "proxima": "cena_02" }
+        { "id": "a", "texto": "Seguir os guardas em silêncio", "proxima": "cena_minijogo_trilha", "marca": { "viuOrdem": true } },
+        { "id": "b", "texto": "Intervir antes que o matém", "proxima": "cena_02", "marca": { "rota": "proteger", "viuOrdem": true } }
       ]
     },
     {
       "id": "cena_05",
       "cenario": "estrada",
-      "texto": "— \"Roubei um mapa… ou talvez me acusem de ter roubado\", ele responde com um sorriso torto. — \"Se me entregar, talvez te paguem bem.\"",
+      "personagem": "Estranho",
+      "texto": "\"Roubei um mapa… ou talvez me acusem de ter roubado\", ele responde com um sorriso torto. \"Se me entregar, talvez te paguem bem.\"",
       "escolhas": [
-        { "id": "a", "texto": "Prometer protegê-lo", "proxima": "cena_06" },
-        { "id": "b", "texto": "Considerar entregá-lo", "proxima": "cena_07" }
+        { "id": "a", "texto": "Prometer protegê-lo", "proxima": "cena_06", "marca": { "confiaNoEstranho": true } },
+        { "id": "b", "texto": "Entregá-lo à guarda", "proxima": "cena_07_traicao", "marca": { "rota": "trair", "confiaNoEstranho": false } }
       ]
     },
     {
       "id": "cena_06",
       "cenario": "floresta",
+      "personagem": "Narrador",
       "texto": "Vocês avançam pela beira da floresta. O cheiro de fumaça indica o posto avançado. Para chegar perto sem alarme, será preciso atravessar a trilha vigiada.",
       "escolhas": [
         { "id": "a", "texto": "Tentar atravessar sem ser visto", "proxima": "cena_minijogo_trilha" }
       ]
     },
     {
-      "id": "cena_07",
+      "id": "cena_07_abandono",
       "cenario": "posto_guarda",
-      "texto": "O posto da guarda surge à frente. Soldados revistam viajantes. Não há como passar sem chamar atenção — a não ser que você use o momento certo.",
+      "personagem": "Narrador",
+      "texto": "O posto surge à frente. Soldados comentam, rindo baixo, que pegaram um ferido na estrada. Você chegou tarde demais para mudá-lo de destino.",
+      "textos": [
+        {
+          "se": { "genero": "feminino" },
+          "texto": "O posto surge à frente. Soldados comentam o ferido capturado e ainda medem você de cima a baixo. Mulher sozinha atrai mais perguntas do que respostas."
+        },
+        {
+          "se": { "origem": "estrangeiro" },
+          "texto": "O posto surge à frente. Soldados comentam o ferido capturado e logo notam seu sotaque. Gente de fora nunca passa sem revista."
+        }
+      ],
       "escolhas": [
-        { "id": "a", "texto": "Aguardar a troca de turno", "proxima": "cena_minijogo_trilha" }
+        { "id": "a", "texto": "Aguardar a troca de turno e entrar", "proxima": "cena_minijogo_trilha", "marca": { "estranhoCapturado": true } }
+      ]
+    },
+    {
+      "id": "cena_07_traicao",
+      "cenario": "posto_guarda",
+      "personagem": "Narrador",
+      "texto": "Você ergue a voz e chama a guarda. O ferido te olha uma última vez antes das correntes. As tochas se abrem em círculo à sua volta: agora você também é peça do posto.",
+      "escolhas": [
+        { "id": "a", "texto": "Seguir os soldados até o pátio", "proxima": "cena_08_traiu" }
       ]
     },
     {
@@ -79,26 +105,61 @@
     {
       "id": "cena_08_sucesso",
       "cenario": "posto_guarda",
+      "personagem": "Narrador",
       "texto": "Você passa como sombra. Ninguém grita. À frente, o portão do posto ainda está entreaberto.",
+      "textos": [
+        {
+          "se": { "rota": "proteger" },
+          "texto": "Você e o estranho passam como sombra. Ele aponta o portão entreaberto e some atrás de um barracão. O resto depende de você."
+        },
+        {
+          "se": { "rota": "espiar" },
+          "texto": "Você chega ao portão sem ser visto. Ainda ouve a ordem na cabeça: sem prisioneiros. O posto agora parece uma armadilha aberta."
+        },
+        {
+          "se": { "rota": "abandonar" },
+          "texto": "Você entra sozinho pelo flanco. No pátio, alguém arrasta um prisioneiro ferido. A culpa chega um passo atrás de você."
+        }
+      ],
       "escolhas": [
         { "id": "a", "texto": "Entrar no posto da guarda", "proxima": "capitulo:capitulo_2" }
       ]
     },
     {
+      "id": "cena_08_traiu",
+      "cenario": "posto_guarda",
+      "personagem": "Oficial",
+      "texto": "\"Serviço prestado\", diz o oficial sem calor. \"Agora prove que não é só oportunista.\" O portão se fecha atrás de você.",
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar o convite do oficial", "proxima": "capitulo:capitulo_2" }
+      ]
+    },
+    {
       "id": "cena_08_falha",
       "cenario": "floresta",
-      "texto": "Uma tocha gira na sua direção. — \"Quem vai lá?\" Seu coração dispara. Ainda dá para tentar outra vez… com menos margem de erro.",
+      "personagem": "Narrador",
+      "texto": "Uma tocha gira na sua direção. \"Quem vai lá?\" Seu coração dispara. Ainda dá para tentar outra vez, com menos margem de erro.",
       "escolhas": [
         { "id": "a", "texto": "Tentar atravessar de novo", "proxima": "cena_minijogo_trilha" },
-        { "id": "b", "texto": "Recuar e esperar", "proxima": "cena_07" }
+        { "id": "b", "texto": "Recuar e esperar", "proxima": "cena_recuo" }
+      ]
+    },
+    {
+      "id": "cena_recuo",
+      "cenario": "estrada",
+      "personagem": "Narrador",
+      "texto": "Você se afasta da trilha e espera a troca de sentinelas. O posto não some. Só fica mais perto a cada minuto.",
+      "escolhas": [
+        { "id": "a", "texto": "Tentar de novo pela trilha", "proxima": "cena_minijogo_trilha" }
       ]
     },
     {
       "id": "game_over",
       "cenario": "floresta",
-      "texto": "Game over. A guarda cerca a trilha. Gritos, correntes, e a jornada termina aqui — pelo menos nesta tentativa.",
+      "personagem": "Narrador",
+      "texto": "Game over. A guarda cerca a trilha. Gritos, correntes, e a jornada termina aqui, pelo menos nesta tentativa.",
       "escolhas": [
-        { "id": "a", "texto": "Reiniciar o capítulo", "proxima": "cena_01" }
+        { "id": "a", "texto": "Reiniciar o capítulo", "proxima": "reiniciar" }
       ]
     }
   ]

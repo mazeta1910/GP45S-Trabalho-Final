@@ -4,32 +4,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GDP — Interface de escolhas morais</title>
+  <title>Cristal Plains: Escolhas Morais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/interface.css" />
 </head>
 
 <body>
   <main class="area-jogo" aria-label="Área do jogo">
-    <section id="tela-inicial" class="tela-inicial" aria-label="Menu inicial">
-      <div class="painel-inicio">
-        <h1 class="titulo-jogo">GDP — Escolhas Morais</h1>
-        <button id="btn-continuar" class="botao-menu" type="button" hidden>Continuar</button>
-        <button id="btn-novo-jogo" class="botao-menu" type="button">Novo Jogo</button>
+    <section id="tela-inicial" class="tela-inicial" aria-label="Menu principal">
+      <div class="painel-inicio" data-painel="inicio">
+        <h1 class="titulo-jogo">Cristal Plains</h1>
+        <p class="menu-subtitulo">Uma jornada em que cada decisão deixa marca.</p>
+        <div class="menu-acoes">
+          <button id="btn-continuar" class="botao-menu" type="button" hidden>Continuar</button>
+          <button id="btn-novo-jogo" class="botao-menu botao-menu-principal" type="button">Novo jogo</button>
+          <button id="btn-opcoes" class="botao-menu" type="button">Opções</button>
+          <button id="btn-creditos" class="botao-menu" type="button">Créditos</button>
+        </div>
+      </div>
+
+      <div class="painel-inicio painel-secundario" data-painel="criar" hidden>
+        <div class="painel-cabecalho">
+          <button class="btn-voltar" type="button" data-voltar-inicio title="Voltar" aria-label="Voltar">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M15.4 4.6 13.9 3.1 5 12l8.9 8.9 1.5-1.5L8 12z"/>
+            </svg>
+          </button>
+          <h2 class="titulo-painel">Criar personagem</h2>
+        </div>
+        <p class="menu-subtitulo criar-aviso">
+          Gênero, origem e posição mudam como te tratam. Atributos mudam o que você consegue fazer.
+        </p>
+        <label class="campo-opcao" for="criar-nome">
+          <span>Nome</span>
+          <input id="criar-nome" class="campo-texto" type="text" maxlength="24" placeholder="Seu nome" autocomplete="off" />
+        </label>
+        <fieldset class="campo-grupo">
+          <legend>Gênero</legend>
+          <label class="campo-radio"><input type="radio" name="criar-genero" value="masculino" checked /> Homem</label>
+          <label class="campo-radio"><input type="radio" name="criar-genero" value="feminino" /> Mulher</label>
+        </fieldset>
+        <fieldset class="campo-grupo">
+          <legend>Origem</legend>
+          <label class="campo-radio"><input type="radio" name="criar-origem" value="local" checked /> Local</label>
+          <label class="campo-radio"><input type="radio" name="criar-origem" value="estrangeiro" /> Estrangeiro(a)</label>
+        </fieldset>
+        <fieldset class="campo-grupo">
+          <legend>Posição social</legend>
+          <label class="campo-radio"><input type="radio" name="criar-classe" value="plebeu" checked /> Plebeu(a)</label>
+          <label class="campo-radio"><input type="radio" name="criar-classe" value="nobre" /> Nobre</label>
+        </fieldset>
+        <fieldset class="campo-grupo campo-atributos">
+          <legend>Atributos <span id="atributos-restantes" class="atributos-restantes">0 pts</span></legend>
+          <p class="atributos-dica">INT: tempo no puzzle · CAR: persuasão · APA: primeira impressão</p>
+          <div class="atributo-linha" data-atributo="inteligencia">
+            <span class="atributo-nome" title="Inteligência">INT</span>
+            <button type="button" class="btn-atributo" data-delta="-1" aria-label="Diminuir inteligência">−</button>
+            <span class="atributo-valor" data-valor>2</span>
+            <button type="button" class="btn-atributo" data-delta="1" aria-label="Aumentar inteligência">+</button>
+          </div>
+          <div class="atributo-linha" data-atributo="carisma">
+            <span class="atributo-nome" title="Carisma">CAR</span>
+            <button type="button" class="btn-atributo" data-delta="-1" aria-label="Diminuir carisma">−</button>
+            <span class="atributo-valor" data-valor>2</span>
+            <button type="button" class="btn-atributo" data-delta="1" aria-label="Aumentar carisma">+</button>
+          </div>
+          <div class="atributo-linha" data-atributo="aparencia">
+            <span class="atributo-nome" title="Aparência">APA</span>
+            <button type="button" class="btn-atributo" data-delta="-1" aria-label="Diminuir aparência">−</button>
+            <span class="atributo-valor" data-valor>2</span>
+            <button type="button" class="btn-atributo" data-delta="1" aria-label="Aumentar aparência">+</button>
+          </div>
+        </fieldset>
+        <button id="btn-confirmar-personagem" class="botao-menu botao-menu-principal" type="button">Começar jornada</button>
+      </div>
+
+      <div class="painel-inicio painel-secundario" data-painel="opcoes" hidden>
+        <div class="painel-cabecalho">
+          <button class="btn-voltar" type="button" data-voltar-inicio title="Voltar" aria-label="Voltar">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M15.4 4.6 13.9 3.1 5 12l8.9 8.9 1.5-1.5L8 12z"/>
+            </svg>
+          </button>
+          <h2 class="titulo-painel">Opções</h2>
+        </div>
+        <label class="campo-opcao" for="opt-volume-musica">
+          <span>Música</span>
+          <input id="opt-volume-musica" type="range" min="0" max="100" value="70" />
+        </label>
+        <label class="campo-opcao" for="opt-volume-sfx">
+          <span>Efeitos</span>
+          <input id="opt-volume-sfx" type="range" min="0" max="100" value="80" />
+        </label>
+        <label class="campo-opcao campo-opcao-check" for="opt-mudo">
+          <input id="opt-mudo" type="checkbox" />
+          <span>Mudo</span>
+        </label>
+      </div>
+
+      <div class="painel-inicio painel-secundario" data-painel="creditos" hidden>
+        <div class="painel-cabecalho">
+          <button class="btn-voltar" type="button" data-voltar-inicio title="Voltar" aria-label="Voltar">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M15.4 4.6 13.9 3.1 5 12l8.9 8.9 1.5-1.5L8 12z"/>
+            </svg>
+          </button>
+          <h2 class="titulo-painel">Créditos</h2>
+        </div>
+        <div class="creditos-lista">
+          <p><strong>Projeto</strong><br />GP45S: Gestão de Projetos de Software</p>
+          <p><strong>Jogo</strong><br />Cristal Plains</p>
+          <div>
+            <strong>Equipe</strong>
+            <ul class="lista-equipe">
+              <li>Matheus Cardoso Pereira Santos</li>
+              <li>Fatima Zahraa Bassam Nesser</li>
+              <li>Laura Maria Howeler</li>
+              <li>Tamara Aline Tafarel</li>
+            </ul>
+          </div>
+          <p><strong>Stack</strong><br />HTML · CSS · JavaScript · JSON</p>
+        </div>
       </div>
     </section>
+
     <div class="cenario" aria-hidden="true"></div>
-    <p id="rotulo-capitulo" class="rotulo-capitulo" aria-live="polite"></p>
-    <div class="barra-acoes">
-      <button id="botao-reiniciar-capitulo" class="botao-acao" type="button">Reiniciar capítulo</button>
-      <button id="botao-recomecar" class="botao-acao" type="button">Recomeçar</button>
+
+    <div id="aviso-capitulo" class="aviso-capitulo" hidden aria-live="assertive">
+      <p class="aviso-capitulo-rotulo">Capítulo</p>
+      <h2 id="aviso-capitulo-titulo" class="aviso-capitulo-titulo"></h2>
+    </div>
+
+    <div class="hud-topo-esquerda">
+      <p id="rotulo-capitulo" class="rotulo-capitulo" aria-live="polite"></p>
+      <p id="rotulo-personagem" class="rotulo-personagem" hidden></p>
+      <div class="barra-acoes">
+        <button id="botao-menu" class="botao-acao" type="button" title="Menu principal" aria-label="Menu principal">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/>
+          </svg>
+        </button>
+        <button id="botao-reiniciar-capitulo" class="botao-acao" type="button" title="Reiniciar capítulo" aria-label="Reiniciar capítulo">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M12 5V1L7 6l5 5V7c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div id="area-minijogo" class="area-minijogo" hidden></div>
 
     <section class="caixa-dialogo" aria-live="polite">
+      <p id="nome-personagem" class="nome-personagem" hidden></p>
       <p id="texto-cena" class="texto-cena">Carregando cena…</p>
       <div id="area-escolhas" class="area-escolhas" role="group" aria-label="Escolhas"></div>
     </section>
+
   </main>
 
   <p id="mensagem-erro" class="mensagem-erro" hidden></p>

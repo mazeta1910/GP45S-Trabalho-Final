@@ -1,0 +1,211 @@
+{
+  "id": "capitulo_3",
+  "titulo": "O mapa",
+  "cenaInicial": "cena_com_mapa",
+  "entradas": [
+    { "se": { "temFragmento": true }, "cena": "cena_com_mapa" },
+    { "se": { "fugiu": true }, "cena": "cena_sem_mapa" },
+    { "se": { "entregouMapa": true }, "cena": "cena_sem_mapa" },
+    { "se": { "rota": "trair" }, "cena": "cena_traidor" },
+    { "se": { "rota": "abandonar" }, "cena": "cena_sem_mapa" }
+  ],
+  "cenas": [
+    {
+      "id": "cena_com_mapa",
+      "cenario": "estrada",
+      "personagem": "Narrador",
+      "texto": "Fora dos muros, a noite parece mais larga. O fragmento do mapa pesa no bolso como uma dívida que ainda não escolheu dono.",
+      "textos": [
+        {
+          "se": { "origem": "estrangeiro" },
+          "texto": "Fora dos muros, cada olhar na estrada parece uma acusação. Estrangeiro com mapa é quase uma confissão andando."
+        },
+        {
+          "se": { "genero": "feminino", "classe": "plebeu" },
+          "texto": "Fora dos muros, a noite aperta. Sem título e sem escolta, o fragmento parece mais alvo do que tesouro."
+        },
+        {
+          "se": { "rota": "proteger", "confiaNoEstranho": true },
+          "texto": "Fora dos muros, você procura o barracão com o olhar. O estranho pode estar perto. O fragmento pode ser a única moeda que ele ainda vale."
+        }
+      ],
+      "escolhas": [
+        { "id": "a", "texto": "Seguir a marca do brasão", "proxima": "cena_ruinas" },
+        { "id": "b", "texto": "Procurar o estranho primeiro", "proxima": "cena_reencontro", "se": { "rota": "proteger" } },
+        { "id": "c", "texto": "Esconder o fragmento e sumir", "proxima": "cena_esconder" }
+      ]
+    },
+    {
+      "id": "cena_sem_mapa",
+      "cenario": "floresta",
+      "personagem": "Narrador",
+      "texto": "Você deixa o posto sem o fragmento. A floresta engole a estrada. Sem mapa, só restam rumores e o risco de quem já te viu passar.",
+      "textos": [
+        {
+          "se": { "rota": "abandonar", "estranhoCapturado": true },
+          "texto": "Sem mapa e com a culpa intacta, você ouve que o ferido ainda estava vivo ao amanhecer. Talvez ainda esteja."
+        },
+        {
+          "se": { "usouSegredo": true },
+          "texto": "Sem mapa, mas com um segredo demais na boca. A guarda não esquece quem escuta o que não deveria."
+        }
+      ],
+      "escolhas": [
+        { "id": "a", "texto": "Voltar para tentar salvar o ferido", "proxima": "cena_resgatar", "se": { "rota": "abandonar" } },
+        { "id": "b", "texto": "Seguir rumores até as ruínas", "proxima": "cena_ruinas_vazias" },
+        { "id": "c", "texto": "Abandonar tudo e sumir", "proxima": "fim_silencio" }
+      ]
+    },
+    {
+      "id": "cena_traidor",
+      "cenario": "estrada",
+      "personagem": "Narrador",
+      "texto": "A estrada parece mais estreita depois da denúncia. Alguém deixou um pedaço de pano ensanguentado no marco de pedra. Aviso ou coincidência.",
+      "escolhas": [
+        { "id": "a", "texto": "Seguir até as ruínas mesmo assim", "proxima": "cena_ruinas_traidor" },
+        { "id": "b", "texto": "Desaparecer antes que cobrem a dívida", "proxima": "fim_fuga" }
+      ]
+    },
+    {
+      "id": "cena_reencontro",
+      "cenario": "floresta",
+      "personagem": "Estranho",
+      "texto": "Ele aparece entre os arbustos, mais pálido. \"Trouxe o pedaço?\" A mão treme. \"Se entregar à coroa, me matam. Se vender, me caçam. Se destruir… talvez eu viva.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Dar o fragmento a ele", "proxima": "fim_alianca", "marca": { "destinoMapa": "estranho" } },
+        { "id": "b", "texto": "Recusar e ir às ruínas sozinho", "proxima": "cena_ruinas" },
+        { "id": "c", "texto": "Destruir o fragmento na frente dele", "proxima": "fim_destruir", "marca": { "destinoMapa": "destruido" } }
+      ]
+    },
+    {
+      "id": "cena_esconder",
+      "cenario": "floresta",
+      "personagem": "Narrador",
+      "texto": "Você enterra o fragmento sob uma raiz torta e apaga os rastros. Sobreviver também é política. Só que sem testemunhas.",
+      "escolhas": [
+        { "id": "a", "texto": "Seguir viagem sem olhar para trás", "proxima": "fim_silencio", "marca": { "destinoMapa": "escondido" } }
+      ]
+    },
+    {
+      "id": "cena_resgatar",
+      "cenario": "posto_guarda",
+      "personagem": "Narrador",
+      "texto": "Você volta. A cela está aberta demais. Sangue seco no chão. Um soldado bêbado admite: o ferido \"não aguentou a noite\".",
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar o peso e partir", "proxima": "fim_culpa" },
+        { "id": "b", "texto": "Roubar o que restou nos arquivos", "proxima": "cena_ruinas_vazias" }
+      ]
+    },
+    {
+      "id": "cena_ruinas",
+      "cenario": "floresta",
+      "personagem": "Narrador",
+      "texto": "As ruínas do antigo posto de pedágio surgem cobertas de musgo. O brasão do fragmento bate certo com o relevo na parede. Alguém já esteve aqui esta noite.",
+      "escolhas": [
+        { "id": "a", "texto": "Entregar o mapa a um mensageiro real", "proxima": "fim_coroa", "marca": { "destinoMapa": "coroa" } },
+        { "id": "b", "texto": "Vender o fragmento a contrabandistas", "proxima": "fim_venda", "marca": { "destinoMapa": "venda" } },
+        { "id": "c", "texto": "Queimar o fragmento", "proxima": "fim_destruir", "marca": { "destinoMapa": "destruido" } }
+      ]
+    },
+    {
+      "id": "cena_ruinas_vazias",
+      "cenario": "floresta",
+      "personagem": "Narrador",
+      "texto": "Nas ruínas só há cinzas e um pedaço de mapa rasgado demais para ler. A pista morreu antes de você.",
+      "escolhas": [
+        { "id": "a", "texto": "Aceitar o fim da trilha", "proxima": "fim_vazio" }
+      ]
+    },
+    {
+      "id": "cena_ruinas_traidor",
+      "cenario": "floresta",
+      "personagem": "Guarda",
+      "texto": "Dois homens do posto te esperam nas pedras. \"O oficial manda lembrar: traidor que anda livre ainda deve sangue.\"",
+      "escolhas": [
+        { "id": "a", "texto": "Lutar e fugir", "proxima": "fim_fuga" },
+        { "id": "b", "texto": "Aceitar voltar sob custódia", "proxima": "fim_correntes" }
+      ]
+    },
+    {
+      "id": "fim_alianca",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. O estranho some com o fragmento. Você fica com a dívida paga em silêncio e a certeza de ter escolhido uma pessoa, não um reino.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_coroa",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. O brasão real engole o fragmento. Talvez haja ordem. Talvez haja só mais uma prisão com nome bonito. Seu nome, ao menos, não está nela.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_venda",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. As moedas pesam. O mapa muda de mão outra vez. Cristal Plains não fica mais segura; só você fica mais rico e mais sozinho.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_destruir",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. O fogo come o traço do brasão. Sem mapa, alguns segredos apodrecem no escuro. Nem toda justiça precisa de testemunha.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_silencio",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. Você some da estrada. Sem heróis, sem denúncia, sem mapa. Em Cristal Plains, às vezes o ato mais radical é não ser encontrado.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_culpa",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. O ferido não voltou. A estrada continua igual. Só a memória insiste em trocar de peso a cada passo.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_vazio",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. Sem fragmento e sem prisioneiro, a trama se desfaz. Você sobrevive. A história, desta vez, não.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_fuga",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. Você corre até as pernas falharem. Viver perseguido também é um destino. Em Cristal Plains, poucos dormem com o nome limpo.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    },
+    {
+      "id": "fim_correntes",
+      "cenario": "fim",
+      "personagem": "Narrador",
+      "texto": "Fim. As correntes fecham o ciclo que você mesmo abriu ao entregar o ferido. O posto sempre cobra o que empresta.",
+      "escolhas": [
+        { "id": "a", "texto": "Voltar ao menu", "proxima": "menu:inicio" }
+      ]
+    }
+  ]
+}

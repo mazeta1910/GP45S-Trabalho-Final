@@ -62,7 +62,7 @@ export async function carregarCapitulo(indice, idCapitulo) {
 
 /**
  * @param {string} destino
- * @returns {{ tipo: 'cena', id: string } | { tipo: 'capitulo', id: string }}
+ * @returns {{ tipo: 'cena', id: string } | { tipo: 'capitulo', id: string } | { tipo: 'menu', id: string }}
  */
 export function interpretarDestino(destino) {
   if (typeof destino !== "string" || !destino) {
@@ -71,6 +71,10 @@ export function interpretarDestino(destino) {
 
   if (destino.startsWith("capitulo:")) {
     return { tipo: "capitulo", id: destino.slice("capitulo:".length) };
+  }
+
+  if (destino.startsWith("menu:")) {
+    return { tipo: "menu", id: destino.slice("menu:".length) || "inicio" };
   }
 
   return { tipo: "cena", id: destino };

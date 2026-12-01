@@ -1,6 +1,13 @@
 import { interpretarDestino } from "./carregadorCapitulos.js";
 import { iniciarMinijogoTiming } from "./minijogoTiming.js";
 import { iniciarMinijogoPuzzle } from "./minijogoPuzzle.js";
+import {
+  normalizarFlags,
+  resolverCenaEntrada,
+  resolverEscolhasCena,
+  resolverTextoCena,
+  tempoMemoriaPuzzle,
+} from "./personagem.js";
 
 /**
  * Navegação entre cenas (GDP-13) + capítulos (GDP-17) + save (GDP-11/14) + mini-jogos (GDP-19/20).
@@ -11,12 +18,16 @@ export class NavegadorSimples {
    * @param {{ id?: string, titulo?: string, cenaInicial: string, cenas: Array<any> }} capitulo
    * @param {{
    *   onErro?: (mensagem: string) => void,
-   *   onCapitulo?: (capitulo: any) => void,
+   *   onCapitulo?: (capitulo: any, meta?: { aviso?: boolean }) => void | Promise<void>,
    *   carregarCapituloPorId?: (id: string) => Promise<any>,
    *   gravador?: import("./gravadorArquivos.js").GravadorArquivos,
    *   cenaInicial?: string,
    *   minijogoEl?: HTMLElement,
-   *   onCena?: (cena: any) => void
+   *   onCena?: (cena: any) => void,
+   *   onVoltarMenu?: () => void,
+   *   personagem?: import("./personagem.js").Personagem | null,
+   *   flags?: Record<string, string | boolean | number>,
+   *   avisoCapitulo?: boolean
    * }} [opcoes]
    */
   constructor(motor, capitulo, opcoes = {}) {
@@ -24,9 +35,12 @@ export class NavegadorSimples {
     this.onErro = opcoes.onErro ?? console.error;
     this.onCapitulo = opcoes.onCapitulo ?? (() => {});
     this.onCena = opcoes.onCena ?? (() => {});
+    this.onVoltarMenu = opcoes.onVoltarMenu ?? null;
     this.carregarCapituloPorId = opcoes.carregarCapituloPorId ?? null;
     this.gravador = opcoes.gravador ?? null;
     this.minijogoEl = opcoes.minijogoEl ?? null;
+    this.personagem = opcoes.personagem ?? null;
+    this.flags = normalizarFlags(opcoes.flags);
     this._trocando = false;
     this._minijogoAtivo = null;
     /** @type {Map<string, number>} */
@@ -36,7 +50,9 @@ export class NavegadorSimples {
       void this._aoEscolher(idEscolha);
     });
 
-    this._definirCapitulo(capitulo, opcoes.cenaInicial);
+    void this._definirCapitulo(capitulo, opcoes.cenaInicial, {
+      aviso: opcoes.avisoCapitulo !== false && !opcoes.cenaInicial,
+    });
   }
 
   /** GDP-30 / GDP-31 — volta à cena inicial do capítulo atual. */
@@ -47,20 +63,38 @@ export class NavegadorSimples {
     }
     this._encerrarMinijogo();
     this._falhasPorMinijogo.clear();
-    this._definirCapitulo(this.capitulo, this.capitulo.cenaInicial);
+    if (this.capitulo.id === "capitulo_1") {
+      this.flags = {};
+    }
+    void this._definirCapitulo(this.capitulo, undefined, { aviso: true });
     return true;
   }
 
   /**
    * @param {{ id?: string, titulo?: string, cenaInicial: string, cenas: any[] }} capitulo
    * @param {string} [cenaInicial]
+   * @param {{ aviso?: boolean }} [meta]
    */
-  _definirCapitulo(capitulo, cenaInicial = capitulo.cenaInicial) {
+  async _definirCapitulo(capitulo, cenaInicial, meta = {}) {
+    this._encerrarMinijogo();
+    this.motor.limpar();
+
     this.capitulo = capitulo;
     this.cenas = new Map(capitulo.cenas.map((cena) => [cena.id, cena]));
     this._falhasPorMinijogo.clear();
-    this.onCapitulo(capitulo);
-    this.irPara(cenaInicial ?? capitulo.cenaInicial);
+
+    const destino =
+      cenaInicial ??
+      resolverCenaEntrada(capitulo, this.personagem, this.flags) ??
+      capitulo.cenaInicial;
+
+    if (meta.aviso !== false) {
+      await this.onCapitulo(capitulo, { aviso: true });
+    } else {
+      await this.onCapitulo(capitulo, { aviso: false });
+    }
+
+    this.irPara(destino);
   }
 
   /**
@@ -73,9 +107,15 @@ export class NavegadorSimples {
       return;
     }
 
-    this.cenaAtual = cena;
-    this.onCena(cena);
-    this.gravador?.gravar({ capitulo: this.capitulo?.id, cenaAtual: idCena });
+    const cenaResolvida = this._resolverCena(cena);
+    this.cenaAtual = cenaResolvida;
+    this.onCena(cenaResolvida);
+    this.gravador?.gravar({
+      capitulo: this.capitulo?.id,
+      cenaAtual: idCena,
+      personagem: this.personagem,
+      flags: this.flags,
+    });
 
     if (cena.id === this.capitulo?.cenaInicial || cena.id === "game_over") {
       this._falhasPorMinijogo.clear();
@@ -87,7 +127,19 @@ export class NavegadorSimples {
     }
 
     this._encerrarMinijogo();
-    this.motor.mostrarCena(cena);
+    this.motor.mostrarCena(cenaResolvida);
+  }
+
+  /**
+   * Aplica texto/escolhas condicionais conforme o personagem e as flags.
+   * @param {any} cena
+   */
+  _resolverCena(cena) {
+    return {
+      ...cena,
+      texto: resolverTextoCena(cena, this.personagem, this.flags),
+      escolhas: resolverEscolhasCena(cena, this.personagem, this.flags),
+    };
   }
 
   /**
@@ -153,6 +205,7 @@ export class NavegadorSimples {
         raizEl: this.minijogoEl,
         instrucao: cena.texto,
         sequencia: cena.sequencia,
+        tempoMemoriaMs: tempoMemoriaPuzzle(this.personagem),
         onResultado: aoResultado,
       });
       return;
@@ -182,6 +235,15 @@ export class NavegadorSimples {
       return;
     }
 
+    if (escolha.marca && typeof escolha.marca === "object") {
+      this.flags = normalizarFlags({ ...this.flags, ...escolha.marca });
+    }
+
+    if (escolha.proxima === "reiniciar" || escolha.reiniciar) {
+      this.reiniciarCapitulo();
+      return;
+    }
+
     let destino;
     try {
       destino = interpretarDestino(escolha.proxima);
@@ -195,6 +257,16 @@ export class NavegadorSimples {
       return;
     }
 
+    if (destino.tipo === "menu") {
+      this._encerrarMinijogo();
+      if (this.onVoltarMenu) {
+        this.onVoltarMenu();
+        return;
+      }
+      location.reload();
+      return;
+    }
+
     if (!this.carregarCapituloPorId) {
       this.onErro(`Troca de capítulo pedida ("${destino.id}"), mas o carregador não foi configurado.`);
       return;
@@ -203,7 +275,7 @@ export class NavegadorSimples {
     this._trocando = true;
     try {
       const proximo = await this.carregarCapituloPorId(destino.id);
-      this._definirCapitulo(proximo);
+      await this._definirCapitulo(proximo, undefined, { aviso: true });
     } catch (erro) {
       this.onErro(erro.message ?? String(erro));
     } finally {

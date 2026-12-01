@@ -10,6 +10,11 @@
       "id": "capitulo_2",
       "titulo": "A guarda",
       "arquivo": "capitulo_2.json"
+    },
+    {
+      "id": "capitulo_3",
+      "titulo": "O mapa",
+      "arquivo": "capitulo_3.json"
     }
   ]
 }
