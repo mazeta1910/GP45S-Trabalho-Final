@@ -39,9 +39,9 @@ export function configurarMenuPrincipal({
 
   /** @type {Record<string, number>} */
   const atributos = {
-    inteligencia: 2,
-    carisma: 2,
-    aparencia: 2,
+    inteligencia: 0,
+    carisma: 0,
+    aparencia: 0,
   };
 
   function mostrarPainel(nome) {
@@ -76,9 +76,9 @@ export function configurarMenuPrincipal({
   }
 
   function resetarAtributos() {
-    atributos.inteligencia = 2;
-    atributos.carisma = 2;
-    atributos.aparencia = 2;
+    atributos.inteligencia = 0;
+    atributos.carisma = 0;
+    atributos.aparencia = 0;
     renderAtributos();
   }
 

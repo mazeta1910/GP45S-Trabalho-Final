@@ -4,7 +4,7 @@
 
 export const ATRIBUTOS = ["inteligencia", "carisma", "aparencia"];
 export const PONTOS_ATRIBUTOS = 6;
-export const ATRIBUTO_MIN = 1;
+export const ATRIBUTO_MIN = 0;
 export const ATRIBUTO_MAX = 4;
 
 /**
@@ -41,9 +41,11 @@ export function normalizarPersonagem(bruto) {
   const classe = bruto.classe === "nobre" ? "nobre" : bruto.classe === "plebeu" ? "plebeu" : null;
   if (!nome || !genero || !origem || !classe) return null;
 
-  const inteligencia = limitarAtributo(bruto.inteligencia ?? 2);
-  const carisma = limitarAtributo(bruto.carisma ?? 2);
-  const aparencia = limitarAtributo(bruto.aparencia ?? 2);
+  const temAttrs = ATRIBUTOS.some((chave) => bruto[chave] != null);
+  const padrao = temAttrs ? 0 : 2;
+  const inteligencia = limitarAtributo(bruto.inteligencia ?? padrao);
+  const carisma = limitarAtributo(bruto.carisma ?? padrao);
+  const aparencia = limitarAtributo(bruto.aparencia ?? padrao);
   const soma = inteligencia + carisma + aparencia;
   if (soma !== PONTOS_ATRIBUTOS) return null;
 
@@ -52,13 +54,13 @@ export function normalizarPersonagem(bruto) {
 
 /**
  * Tempo de memorização do puzzle conforme inteligência.
- * 1 → 2.2s · 2 → 3.0s · 3 → 4.0s · 4 → 5.2s
+ * 0 → 1.6s · 1 → 2.2s · 2 → 3.0s · 3 → 4.0s · 4 → 5.2s
  * @param {Personagem | null | undefined} personagem
  */
 export function tempoMemoriaPuzzle(personagem) {
-  const tabela = { 1: 2200, 2: 3000, 3: 4000, 4: 5200 };
-  const int = limitarAtributo(personagem?.inteligencia ?? 2);
-  return tabela[int] ?? 3000;
+  const tabela = { 0: 1600, 1: 2200, 2: 3000, 3: 4000, 4: 5200 };
+  const int = limitarAtributo(personagem?.inteligencia ?? 0);
+  return tabela[int] ?? 1600;
 }
 
 /**
