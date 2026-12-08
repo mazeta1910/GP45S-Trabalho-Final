@@ -66,9 +66,10 @@ web/
 
 | Sprint | Foco |
 |--------|------|
-| 1 | Tela base, motor de interface, cenas JSON, navegação |
-| 2 | Capítulos, save, reinício, mini-jogos, game over |
-| 3 | Identidade visual, menu, opções, créditos, HUD |
+| 1 | Esqueleto jogável
+| 2 | Persistência e capítulos |
+| 3 | Narrativa de mini-jogos |
+| 4 | Trilha e efeitos sonoros
 | Evolução atual | Criação de personagem, atributos, ramificações, modal, aviso de capítulo |
 
 ## Equipe
